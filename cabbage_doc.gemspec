@@ -21,6 +21,7 @@ Gem::Specification.new do |s|
   s.add_dependency 'httparty', '>= 0.22'
   s.add_dependency 'json', '>= 2.7'
   s.add_dependency 'rake', '>= 10.0'
+  s.add_dependency 'ostruct'
   s.add_dependency 'rouge', '>= 4.0'
 
   s.add_development_dependency 'rspec', '~> 3.4'
