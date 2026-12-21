@@ -53,7 +53,7 @@ RSpec.describe 'CabbageDoc::Web' do
       expect(body).to include('name="subdomain"')
       expect(body).to include('/resources')
       expect(body).to include('<select')
-      expect(body).to include('<pre class="highlight ruby">')
+      expect(body).to include('<div class="highlight"><pre class="highlight ruby">')
     end
 
     it 'does not escape markdown output' do
