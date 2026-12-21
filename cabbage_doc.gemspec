@@ -13,17 +13,18 @@ Gem::Specification.new do |s|
   s.homepage      = 'https://github.com/kapost/cabbage_doc'
   s.require_paths = ['lib']
 
-  s.required_ruby_version = ">= 2.1"
- 
-  s.add_dependency 'redcarpet', '~> 3.4.0'
-  s.add_dependency 'haml', '~> 4.0.6'
-  s.add_dependency 'sinatra', '~> 1.4.8'
-  s.add_dependency 'httparty', '~> 0.15.0'
-  s.add_dependency 'json', '~> 1.8.0'
-  s.add_dependency 'rake', '>= 10.0'
-  s.add_dependency 'rouge', '~> 2.1.1'
+  s.required_ruby_version = ">= 3.1"
 
-  s.add_development_dependency 'bundler', '~> 1.11'
+  s.add_dependency 'redcarpet', '~> 3.6'
+  s.add_dependency 'haml', '>= 6.0', '< 8'
+  s.add_dependency 'sinatra', '>= 4.0', '< 5'
+  s.add_dependency 'httparty', '>= 0.22'
+  s.add_dependency 'json', '>= 2.7'
+  s.add_dependency 'rake', '>= 10.0'
+  s.add_dependency 'rouge', '>= 4.0'
+
   s.add_development_dependency 'rspec', '~> 3.4'
+  s.add_development_dependency 'rspec-its'
+  s.add_development_dependency 'rack-test'
   s.add_development_dependency 'rubygems-tasks'
 end

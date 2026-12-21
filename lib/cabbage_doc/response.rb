@@ -6,7 +6,7 @@ module CabbageDoc
 
     class << self
       def parse(s, tag = TAG)
-        YAML.load(s)
+        YAML.unsafe_load(s)
       end
     end
 

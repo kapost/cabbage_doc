@@ -14,6 +14,8 @@ Start by adding the gem to your `Gemfile`.
 gem 'cabbage_doc'
 ```
 
+Requires Ruby 3.1+ (tested on 4.0), Sinatra 4 / Rack 3 and Haml 6+. Run the specs with `bundle exec rspec`.
+
 #### Configuration
 Before using CabbageDoc, it is necessary to configure a couple of basic settings.
 

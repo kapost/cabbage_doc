@@ -14,7 +14,7 @@ module CabbageDoc
       Configuration.instance.validate!
 
       dir = File.join(Configuration.instance.root, 'web')
-      if Dir.exists?(dir)
+      if Dir.exist?(dir)
         dir
       else
         ROOT
@@ -22,6 +22,10 @@ module CabbageDoc
     }
     set :public_folder, proc { "#{root}/public" }
     set :views, proc { "#{root}/views" }
+
+    # Haml 6 escapes `=` output by default. The views render trusted markdown/HTML
+    # (as Haml 4 did), so keep escaping off.
+    set :haml, escape_html: false
 
     helpers WebHelper
 
@@ -58,7 +62,7 @@ module CabbageDoc
       slug = params[:slug].to_s.gsub(/[^a-z\-_]/, '')
       filename = File.join(config.root, config.page_root, "#{slug}.md") unless slug.empty?
 
-      content = if !filename.empty? && File.exists?(filename)
+      content = if !filename.empty? && File.exist?(filename)
                   markdown.render(eval_with_erb(File.read(filename)))
                 else
                   status 404
