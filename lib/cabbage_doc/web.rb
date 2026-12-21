@@ -2,7 +2,7 @@ require 'sinatra/base'
 require 'haml'
 require 'redcarpet'
 require 'json'
-require 'cgi'
+require 'cgi/escape'
 
 module CabbageDoc
   module Helpers; end
