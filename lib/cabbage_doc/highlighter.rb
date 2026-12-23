@@ -5,12 +5,19 @@ module CabbageDoc
     attr_accessor :formatter, :lexers
 
     def initialize(options = {})
-      self.formatter = Rouge::Formatters::HTMLLegacy.new({ css_class: 'highlight' }.merge(options))
+      @options = { css_class: 'highlight' }.merge(options)
+      # Rouge::Formatters::HTMLLegacy is deprecated; compose the same behaviour from its supported formatters.
+      base = @options[:inline_theme] ? Rouge::Formatters::HTMLInline.new(@options[:inline_theme])
+                                     : Rouge::Formatters::HTML.new
+      self.formatter = @options[:line_numbers] ? Rouge::Formatters::HTMLTable.new(base, @options) : base
       self.lexers = {}
     end
 
     def format(text, type = 'txt')
-      formatter.format(find_lexer(text, type).lex(text))
+      code = formatter.format(find_lexer(text, type).lex(text))
+      return code unless @options.fetch(:wrap, true)
+
+      %(<div class="highlight"><pre class="#{@options[:css_class]}"><code>#{code}</code></pre></div>)
     end
 
     private

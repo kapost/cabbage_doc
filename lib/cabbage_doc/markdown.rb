@@ -6,6 +6,12 @@ module CabbageDoc
   module Markdown
     class HighlightedHTML < Redcarpet::Render::HTML
       include Rouge::Plugins::Redcarpet
+
+      # Rouge < 3 wrapped every code block in a `div.highlight`; keep that markup so
+      # existing stylesheets keep working.
+      def block_code(code, language)
+        "<div class=\"highlight\">#{super}</div>"
+      end
     end
 
     class << self

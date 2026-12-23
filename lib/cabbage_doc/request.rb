@@ -10,7 +10,7 @@ module CabbageDoc
 
     class << self
       def parse(s, tag = TAG)
-        variables = YAML.load(s)
+        variables = YAML.unsafe_load(s)
 
         new(OpenStruct.new(params: {}, env: {}), Collection.instance).tap do |instance|
           [:@_id, :@_auth, :@_action, :@_method, :@_tag, :@_params].each_with_index do |k, i|

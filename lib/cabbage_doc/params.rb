@@ -1,3 +1,5 @@
+require 'cgi/escape'
+
 module CabbageDoc
   class Params
     include Enumerable

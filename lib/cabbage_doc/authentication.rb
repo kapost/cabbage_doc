@@ -22,7 +22,6 @@ module CabbageDoc
                   :user_agent,
                   :configurable,
                   :verbose,
-                  :visibility,
                   :tag,
                   :json
 
@@ -42,6 +41,8 @@ module CabbageDoc
       @configurable = []
       @type = :basic
     end
+
+    attr_reader :visibility
 
     def visibility=(value)
       @visibility = Array(value)

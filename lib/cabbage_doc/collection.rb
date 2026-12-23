@@ -55,12 +55,12 @@ module CabbageDoc
     end
 
     def load!
-      @_controllers = YAML.load(File.read(filename)) rescue [] unless @_controllers.any?
+      @_controllers = YAML.unsafe_load(File.read(filename)) rescue [] unless @_controllers.any?
     end
 
     def save!
       sort!
-      open(filename, 'w') { |f| f.write(YAML.dump(@_controllers)) } rescue nil
+      File.open(filename, 'w') { |f| f.write(YAML.dump(@_controllers)) } rescue nil
     end
 
     private

@@ -1,3 +1,4 @@
+require 'json'
 require 'httparty'
 
 module CabbageDoc
@@ -6,7 +7,7 @@ module CabbageDoc
 
     class CustomParser < HTTParty::Parser
       def json
-        JSON.parse(body, :quirks_mode => true, :allow_nan => true)
+        JSON.parse(body, allow_nan: true)
       end
     end
     parser CustomParser

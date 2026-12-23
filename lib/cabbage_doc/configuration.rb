@@ -61,7 +61,7 @@ module CabbageDoc
     ATTRIBUTES          = (OPTIONAL_ATTRIBUTES + REQUIRED_ATTRIBUTES).freeze
     CALLABLE_ATTRIBUTES = %i(controllers authentication request format_example confirm).freeze
 
-    attr_accessor *ATTRIBUTES 
+    attr_accessor(*ATTRIBUTES)
 
     def initialize
       DEFAULTS.each do |attr, value|
@@ -93,7 +93,7 @@ module CabbageDoc
     end
 
     def validate_root!
-      raise ArgumentError, "#{root} directory doesn't exist" unless Dir.exists?(root)
+      raise ArgumentError, "#{root} directory doesn't exist" unless Dir.exist?(root)
     end
 
     def validate_visibility!
