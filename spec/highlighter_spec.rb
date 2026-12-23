@@ -7,6 +7,17 @@ RSpec.describe CabbageDoc::Highlighter do
     expect(html).to start_with('<div class="highlight"><pre class="highlight"><code>')
     expect(html).to end_with('</code></pre></div>')
   end
+
+  it 'keeps the legacy options: inline_theme, line_numbers and wrap: false' do
+    inline = described_class.new(inline_theme: Rouge::Themes::Github.new).format('{"a": 1}', :json)
+    expect(inline).to include('style="')
+
+    numbered = described_class.new(line_numbers: true).format("a\nb", :txt)
+    expect(numbered).to include('<table')
+
+    bare = described_class.new(wrap: false).format('x', :txt)
+    expect(bare).not_to include('<div class="highlight">')
+  end
 end
 
 RSpec.describe CabbageDoc::Request do
